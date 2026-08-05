@@ -1,0 +1,57 @@
+{
+  "default": {
+    "mandatory_modules": [
+      "Code of Conduct & Anti-Bribery",
+      "Information Security Awareness",
+      "Personal Data Protection Law (PDPL) Essentials"
+    ],
+    "min_training_hours": 18,
+    "probation_months": 3,
+    "default_access": ["email", "vpn", "hr-portal", "intranet"],
+    "hardware_profile": "Standard laptop bundle (14\" ultrabook, dock, headset)",
+    "baseline_skills": ["Project Management"],
+    "approval_required_above_grade": 0
+  },
+  "data & ai": {
+    "mandatory_modules": [
+      "Code of Conduct & Anti-Bribery",
+      "Information Security Awareness",
+      "Personal Data Protection Law (PDPL) Essentials",
+      "Responsible AI & Model Governance"
+    ],
+    "min_training_hours": 32,
+    "probation_months": 3,
+    "default_access": ["email", "vpn", "hr-portal", "github-enterprise", "ml-platform", "data-lake-read"],
+    "hardware_profile": "GPU-enabled workstation profile + cloud sandbox quota",
+    "baseline_skills": ["Python", "SQL", "Docker", "LangGraph", "Machine Learning"],
+    "approval_required_above_grade": 0
+  },
+  "finance": {
+    "mandatory_modules": [
+      "Code of Conduct & Anti-Bribery",
+      "Information Security Awareness",
+      "Personal Data Protection Law (PDPL) Essentials",
+      "Segregation of Duties & Financial Controls"
+    ],
+    "min_training_hours": 24,
+    "probation_months": 6,
+    "default_access": ["email", "vpn", "hr-portal", "erp-finance", "reporting-portal"],
+    "hardware_profile": "Standard laptop bundle + secondary monitor",
+    "baseline_skills": ["Accounting", "IFRS", "Excel", "SAP"],
+    "approval_required_above_grade": 0
+  },
+  "cybersecurity": {
+    "mandatory_modules": [
+      "Code of Conduct & Anti-Bribery",
+      "Information Security Awareness",
+      "Personal Data Protection Law (PDPL) Essentials",
+      "Incident Response Playbook Certification"
+    ],
+    "min_training_hours": 40,
+    "probation_months": 6,
+    "default_access": ["email", "vpn", "hr-portal", "siem-console", "ticketing", "threat-intel-feed"],
+    "hardware_profile": "Hardened laptop + YubiKey + isolated analysis VM",
+    "baseline_skills": ["Security", "SOC Operations", "Python", "Pentesting"],
+    "approval_required_above_grade": 0
+  }
+}

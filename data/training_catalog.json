@@ -1,0 +1,102 @@
+[
+  {
+    "id": "LD-101",
+    "title": "Python for Enterprise Data Work",
+    "skills": ["Python", "SQL", "Pandas"],
+    "level": "junior",
+    "hours": 12,
+    "provider": "L&D Internal",
+    "seats_available": 24,
+    "description": "Practical Python and SQL for internal data pipelines."
+  },
+  {
+    "id": "LD-204",
+    "title": "Docker & Containerised Delivery",
+    "skills": ["Docker", "Kubernetes", "CI/CD"],
+    "level": "mid",
+    "hours": 10,
+    "provider": "Platform Engineering",
+    "seats_available": 15,
+    "description": "Containerising and shipping services to the internal cloud."
+  },
+  {
+    "id": "LD-310",
+    "title": "Building Agentic Systems with LangGraph",
+    "skills": ["LangGraph", "LangChain", "LLMs", "Machine Learning"],
+    "level": "senior",
+    "hours": 16,
+    "provider": "AI Centre of Excellence",
+    "seats_available": 8,
+    "description": "State graphs, multi-agent orchestration and production agent patterns."
+  },
+  {
+    "id": "LD-311",
+    "title": "Applied Machine Learning Foundations",
+    "skills": ["Machine Learning", "Python", "PyTorch"],
+    "level": "mid",
+    "hours": 20,
+    "provider": "AI Centre of Excellence",
+    "seats_available": 12,
+    "description": "Supervised learning, evaluation and model lifecycle."
+  },
+  {
+    "id": "LD-402",
+    "title": "SQL for Analysts and Engineers",
+    "skills": ["SQL", "Data Modelling"],
+    "level": "junior",
+    "hours": 8,
+    "provider": "L&D Internal",
+    "seats_available": 30,
+    "description": "Query design, joins, window functions and performance."
+  },
+  {
+    "id": "LD-501",
+    "title": "IFRS Reporting in Practice",
+    "skills": ["IFRS", "Accounting"],
+    "level": "mid",
+    "hours": 14,
+    "provider": "Finance Academy",
+    "seats_available": 10,
+    "description": "Applying IFRS to group reporting and disclosures."
+  },
+  {
+    "id": "LD-502",
+    "title": "SAP FI/CO Essentials",
+    "skills": ["SAP", "Accounting"],
+    "level": "mid",
+    "hours": 16,
+    "provider": "Finance Academy",
+    "seats_available": 0,
+    "description": "Navigating SAP finance and controlling modules."
+  },
+  {
+    "id": "LD-601",
+    "title": "SOC Analyst Level 1",
+    "skills": ["SOC Operations", "Security"],
+    "level": "junior",
+    "hours": 24,
+    "provider": "Security Academy",
+    "seats_available": 6,
+    "description": "Triage, escalation and SIEM fundamentals."
+  },
+  {
+    "id": "LD-602",
+    "title": "Offensive Security & Pentesting Basics",
+    "skills": ["Pentesting", "Security"],
+    "level": "senior",
+    "hours": 30,
+    "provider": "Security Academy",
+    "seats_available": 4,
+    "description": "Red-team methodology and reporting."
+  },
+  {
+    "id": "LD-701",
+    "title": "Leading Delivery Teams",
+    "skills": ["Project Management", "Agile", "Scrum"],
+    "level": "lead",
+    "hours": 12,
+    "provider": "Leadership Institute",
+    "seats_available": 9,
+    "description": "Agile delivery leadership and stakeholder management."
+  }
+]
