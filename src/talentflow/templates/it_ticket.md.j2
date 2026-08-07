@@ -1,0 +1,25 @@
+# Workspace Provisioning Request
+
+**Ticket reference:** IT-{{ request_id }}
+**Raised by:** DocumentAgent (TalentFlow onboarding pipeline)
+**Date:** {{ today }}
+
+## Employee
+- Reference: {{ candidate.employee_ref | default('pending') }}
+- Role: {{ candidate.role }}
+- Department: {{ candidate.department }}
+- Start date: {{ candidate.start_date | default('TBC') }}
+- Manager: {{ candidate.manager | default('TBC') }}
+
+## Requested Access
+{% for item in policy.default_access | default(['email']) %}
+- {{ item }}
+{% endfor %}
+
+## Hardware profile
+{{ policy.hardware_profile | default('Standard laptop bundle') }}
+
+## Notes
+Provisioning must complete before week 1 of the attached enablement plan
+({{ plan.total_hours | default(0) }} training hours scheduled).
+Approved by {{ approval.approver | default('pending') }} on {{ approval.decided_at | default('n/a') }}.

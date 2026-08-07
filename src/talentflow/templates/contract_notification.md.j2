@@ -1,0 +1,31 @@
+# Employment Offer Confirmation
+
+**Date:** {{ today }}
+
+Dear {{ candidate.full_name }},
+
+We are delighted to confirm your appointment as **{{ candidate.role }}** in the
+**{{ candidate.department }}** department.
+
+## Start Date
+{{ candidate.start_date | default('To be confirmed') }}
+
+## Reporting Line
+You will report to {{ candidate.manager | default('your department lead') }}.
+
+## Your onboarding programme
+A personalised {{ plan.duration_weeks | default(0) }}-week enablement programme
+({{ plan.total_hours | default(0) }} hours) has been prepared for you and approved by
+{{ approval.approver | default('HR') }}.
+
+Key focus areas:
+{% for objective in plan.objectives | default([]) %}
+- {{ objective }}
+{% endfor %}
+
+## Next steps
+Your IT workspace is being provisioned automatically. You will receive your
+credentials separately before your start date.
+
+Warm regards,
+People Operations

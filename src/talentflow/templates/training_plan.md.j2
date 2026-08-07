@@ -1,0 +1,30 @@
+# Onboarding & Enablement Plan
+
+**Request:** {{ request_id }}
+**Generated:** {{ today }}
+**Role:** {{ candidate.role }} — {{ candidate.department }}
+**Assessed seniority:** {{ profile.seniority | default('mid') }}
+**Plan revision:** {{ plan.revision | default(1) }} (ReAct steps taken: {{ plan.react_steps | default(0) }})
+
+## Objectives
+{% for objective in plan.objectives | default([]) %}
+- {{ objective }}
+{% endfor %}
+
+## Schedule
+| Week | Focus | Type | Hours | Owner |
+|---|---|---|---|---|
+{% for week in plan.weeks | default([]) %}
+| {{ week.week }} | {{ week.focus }} | {{ week.type }} | {{ week.hours }} | {{ week.owner }} |
+{% endfor %}
+
+**Total:** {{ plan.duration_weeks | default(0) }} weeks / {{ plan.total_hours | default(0) }} hours
+(policy minimum: {{ policy.min_training_hours | default(0) }} hours)
+
+## Mandatory compliance modules
+{% for module in plan.mandatory_modules | default([]) %}
+- {{ module }}
+{% endfor %}
+
+---
+*Reviewed by ComplianceReviewerAgent. Approved by {{ approval.approver | default('pending') }}.*
