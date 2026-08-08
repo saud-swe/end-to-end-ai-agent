@@ -1,0 +1,13 @@
+{
+  "employee_ref": "EMP-2026-0481",
+  "full_name": "Noura Al-Harbi",
+  "email": "noura.alharbi@corp.example",
+  "phone": "+966501234567",
+  "national_id": "1098765432",
+  "role": "Senior Machine Learning Engineer",
+  "department": "Data & AI",
+  "manager": "Faisal Al-Otaibi",
+  "start_date": "2026-09-01",
+  "status": "hired",
+  "resume": "Noura Al-Harbi\nEmail: noura.alharbi@corp.example | Mobile: +966501234567 | National ID: 1098765432\nDate of birth: 1994-03-12\n\nSummary\nSenior data scientist with 7 years of experience delivering production machine learning systems for retail and banking clients. Previous compensation: SAR 28,000 per month.\n\nExperience\n- Lead Data Scientist, Najm Analytics (2021-2026). Built demand-forecasting models in Python and deployed them on AWS. Managed a team of four.\n- Data Scientist, Tamkeen Bank (2019-2021). Credit risk modelling with Python, SQL and Spark. Built dashboards in Power BI.\n\nSkills\nPython, SQL, Machine Learning, PyTorch, Spark, AWS, Power BI, NLP\n\nEducation\nMSc Computer Science, King Saud University.\nIBAN for payroll: SA0380000000608010167519"
+}

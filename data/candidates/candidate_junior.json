@@ -1,0 +1,13 @@
+{
+  "employee_ref": "EMP-2026-0507",
+  "full_name": "Yazeed Al-Dossari",
+  "email": "yazeed.aldossari@corp.example",
+  "phone": "0559876543",
+  "national_id": "1122334455",
+  "role": "Junior SOC Analyst",
+  "department": "Cybersecurity",
+  "manager": "Hana Al-Zahrani",
+  "start_date": "2026-10-01",
+  "status": "hired",
+  "resume": "Yazeed Al-Dossari\nEmail: yazeed.aldossari@corp.example | Mobile: 0559876543\n\nSummary\nGraduate with 1 year of internship experience in IT support. Entry-level candidate eager to move into security operations.\n\nExperience\n- IT Support Intern, Riyadh Tech (2025-2026). Ticket triage and endpoint troubleshooting. Some scripting in Python.\n\nSkills\nPython, networking basics, Windows administration\n\nEducation\nBSc Information Technology, Imam Abdulrahman Bin Faisal University."
+}
