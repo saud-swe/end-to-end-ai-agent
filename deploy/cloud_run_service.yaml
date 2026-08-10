@@ -1,0 +1,92 @@
+# ---------------------------------------------------------------------------
+# Infrastructure-as-code artefact: Google Cloud Run service definition.
+#
+# Deploy with:
+#   gcloud builds submit --tag gcr.io/$PROJECT_ID/talentflow:1.0.0
+#   gcloud run services replace deploy/cloud_run_service.yaml --region me-central1
+#
+# Notes that matter for an agent workload:
+#  * The container is stateless. All long-running graph state lives in the
+#    checkpointer, so a revision can be replaced mid-onboarding without losing
+#    a thread that is paused waiting for human approval.
+#  * The API key is injected from Secret Manager, never from the image.
+#  * min-scale is 1 so a paused HITL thread can be resumed without a cold start.
+# ---------------------------------------------------------------------------
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: talentflow
+  labels:
+    app: talentflow
+    component: onboarding-orchestrator
+  annotations:
+    run.googleapis.com/ingress: internal-and-cloud-load-balancing
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "10"
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      containerConcurrency: 20
+      timeoutSeconds: 900
+      serviceAccountName: talentflow-runtime@PROJECT_ID.iam.gserviceaccount.com
+      containers:
+        - name: talentflow
+          image: gcr.io/PROJECT_ID/talentflow:1.0.0
+          ports:
+            - name: http1
+              containerPort: 8000
+          env:
+            - name: CHECKPOINT_DB
+              value: /app/state/checkpoints.sqlite
+            - name: LOG_DIR
+              value: /app/state/logs
+            - name: QUALITY_THRESHOLD
+              value: "7"
+            - name: MAX_REPLANS
+              value: "2"
+            - name: SIMULATE_PROVISIONING_FAILURE
+              value: "false"          # chaos switch is demo-only
+            - name: LANGCHAIN_TRACING_V2
+              value: "true"
+            - name: LANGCHAIN_PROJECT
+              value: talentflow-prod
+            - name: GROQ_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: groq-api-key
+                  key: latest
+            - name: LANGCHAIN_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: langsmith-api-key
+                  key: latest
+          resources:
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          volumeMounts:
+            - name: state
+              mountPath: /app/state
+          startupProbe:
+            httpGet:
+              path: /healthz
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /healthz
+            periodSeconds: 30
+      volumes:
+        - name: state
+          csi:
+            driver: gcsfuse.run.googleapis.com
+            volumeAttributes:
+              bucketName: talentflow-agent-state
+  traffic:
+    - percent: 100
+      latestRevision: true

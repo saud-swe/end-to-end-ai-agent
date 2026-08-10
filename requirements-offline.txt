@@ -1,0 +1,10 @@
+# Minimal set required to run the full graph, guardrails, checkpointing, HITL
+# and the API without any external LLM provider.
+langgraph>=0.2.0
+langgraph-checkpoint-sqlite>=1.0.0
+jinja2>=3.1.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+prometheus-client>=0.20.0
+pytest>=8.0.0

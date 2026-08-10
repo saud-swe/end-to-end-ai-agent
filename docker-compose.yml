@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# TalentFlow local cloud stack.
+#
+#   talentflow  - the FastAPI agent service (the graph, guardrails, HITL API)
+#   redis       - durable backing store option for the checkpointer / job state
+#   prometheus  - scrapes /metrics so the observability story is end-to-end
+#
+#   docker compose up --build
+#   open http://localhost:8000/docs      (API)
+#   open http://localhost:9090           (Prometheus)
+# ---------------------------------------------------------------------------
+services:
+
+  talentflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: talentflow:1.0.0
+    container_name: talentflow-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Secrets come from the environment / .env - never baked into the image.
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      LLM_MODEL: "${LLM_MODEL:-llama-3.3-70b-versatile}"
+      LANGCHAIN_TRACING_V2: "${LANGCHAIN_TRACING_V2:-false}"
+      LANGCHAIN_API_KEY: "${LANGCHAIN_API_KEY:-}"
+      LANGCHAIN_PROJECT: "${LANGCHAIN_PROJECT:-talentflow-capstone}"
+      QUALITY_THRESHOLD: "7"
+      MAX_REPLANS: "2"
+      SIMULATE_PROVISIONING_FAILURE: "true"
+      REDIS_URL: "redis://redis:6379/0"
+    volumes:
+      # Checkpoints, logs and generated documents survive container replacement.
+      - talentflow-state:/app/state
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: talentflow-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: talentflow-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - talentflow
+    restart: unless-stopped
+
+volumes:
+  talentflow-state:
+  redis-data:
+  prometheus-data:
